@@ -379,7 +379,7 @@ pub fn run(
             // SAFETY: the title image is mapped and has not started.
             unsafe { victory_hle::mods::load(image.base(), image.info().size_of_image as usize) };
         } else {
-            tracing::warn!("Foxhound mods require the original executable of the supported game revision");
+            eprintln!("Foxhound mods require the original executable of the supported game revision");
         }
     }
     // SAFETY: imports are bound; from here on we run title code.
