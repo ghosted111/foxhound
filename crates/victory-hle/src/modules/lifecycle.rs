@@ -408,6 +408,9 @@ extern "system" fn window_proc(
     wparam: WPARAM,
     lparam: LPARAM,
 ) -> LRESULT {
+    if message == wm::WM_KEYDOWN && lparam & (1 << 30) == 0 && crate::mods::key_down(wparam as u32) {
+        return 0;
+    }
     if (message == wm::WM_KEYDOWN || message == wm::WM_SYSKEYDOWN) && tell_launcher(wparam, lparam) {
         return 0;
     }

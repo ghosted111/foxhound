@@ -374,6 +374,14 @@ pub fn run(
     victory_hle::runtime::set_title_dll_loader(Box::new(move |file| {
         late.load(file, show).map_err(|e| format!("{e:#}"))
     }));
+    if std::env::var_os("FOXHOUND_MOD").is_some() {
+        if hash.as_str() == native_1440p::RETAIL_BUILD {
+            // SAFETY: the title image is mapped and has not started.
+            unsafe { victory_hle::mods::load(image.base(), image.info().size_of_image as usize) };
+        } else {
+            tracing::warn!("Foxhound mods require the original executable of the supported game revision");
+        }
+    }
     // SAFETY: imports are bound; from here on we run title code.
     let main = unsafe { Arc::new(image).spawn_main(dlls)? };
     let code = main

@@ -85,6 +85,10 @@ You need about 30 minutes and 10 GB of free disk space.
 Without the launcher: `cargo build --release --locked -p victory`, then `scripts\play-foxhound.ps1 -Exe <your
 copy's folder or .exe>` (see *Run*).
 
+## Native mods
+
+See [Native mods](docs/mods.md) for the optional DLL loader and sample story-mode Heal mod.
+
 ## Where it stands
 
 Tested on one PC: Windows 11, Ryzen 7 7800X3D, 32 GB RAM, **RTX 4070 SUPER 12 GB**, NVMe SSD; the supported Xbox
